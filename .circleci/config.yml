@@ -7,14 +7,36 @@ orbs:
   secops: apollo/circleci-secops-orb@2.0.9
 
 executors:
-  # cypress requires xvfb to generate screenshots and recordings from browsers
-  # keep this version in sync with .node-version
+  # Node comes from .node-version via `install-node`, not from the image, so
+  # there's one Node pin for CI, Netlify and local dev.  A plain base image
+  # also skips the ~146 MiB of browsers nothing here uses -- Chromatic renders
+  # in its own cloud.
   node:
     docker:
-      - image: cimg/node:24.21.0-browsers
+      - image: cimg/base:2026.11
     working_directory: ~/studio-landing-page
 
 commands:
+  install-node:
+    steps:
+      - restore_cache:
+          name: Restore mise cache
+          keys:
+            - mise-v1--{{ arch }}--{{ checksum ".node-version" }}--{{ checksum "mise.toml" }}--{{ checksum "bin/mise" }}
+      - run:
+          name: Install Node from .node-version with mise
+          command: |
+            ./bin/mise install --yes
+            ./bin/mise env --shell bash >> "$BASH_ENV"
+            ./bin/mise exec -- node --version
+            # Only the downloaded tarball; the install itself is what we cache.
+            rm -rf .mise/cache
+      - save_cache:
+          name: Save mise cache
+          key: mise-v1--{{ arch }}--{{ checksum ".node-version" }}--{{ checksum "mise.toml" }}--{{ checksum "bin/mise" }}
+          paths:
+            - .mise
+
   npm-install:
     steps:
       - restore_cache:
@@ -34,6 +56,7 @@ jobs:
     executor: node
     steps:
       - checkout
+      - install-node
       - npm-install
       # Deliberately the same `npm run lint` a developer runs locally, so CI
       # cannot disagree with your machine. It maps to `biome check`, which does
@@ -51,6 +74,7 @@ jobs:
     executor: node
     steps:
       - checkout
+      - install-node
       - npm-install
       - run:
           name: TypeScript
@@ -61,6 +85,7 @@ jobs:
     resource_class: large
     steps:
       - checkout
+      - install-node
       - npm-install
       - restore_cache:
           name: Restore storybook cache
@@ -84,6 +109,7 @@ jobs:
     executor: node
     steps:
       - checkout
+      - install-node
       - npm-install
       - run:
           name: Build
@@ -116,6 +142,7 @@ jobs:
     executor: node
     steps:
       - checkout
+      - install-node
       - npm-install
       - run:
           name: Build
@@ -132,6 +159,7 @@ jobs:
     executor: node
     steps:
       - checkout
+      - install-node
       - npm-install
       - attach_workspace:
           at: ~/studio-landing-page
