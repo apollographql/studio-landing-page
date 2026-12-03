@@ -49,3 +49,6 @@ build-storybook.log*
 # Storybook build output. CI rebuilds it (build-storybook -> persist_to_workspace),
 # so the committed copy was only ever stale noise.
 .out/
+
+# mise state from `bin/mise` (localized install-script).  CI caches it.
+/.mise/

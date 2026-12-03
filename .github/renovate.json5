@@ -52,10 +52,9 @@
       groupName: "emotion",
     },
 
-    // The Node version is pinned in two places that must not diverge:
-    // .node-version and the cimg/node executor tag in .circleci/config.yml.
+    // .node-version is the only Node pin: CI installs from it via bin/mise.
     {
-      matchPackageNames: ["node", "cimg/node"],
+      matchPackageNames: ["node"],
       groupName: "node runtime",
       automerge: false,
       labels: ["needs-review"],
