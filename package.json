@@ -89,8 +89,11 @@
     "workbox-webpack-plugin": "7.4.1"
   },
   "overrides": {
-    "@storybook/builder-webpack5@^10": {
+    "@storybook/builder-webpack5": {
       "webpack-dev-middleware": "^8.3.0"
+    },
+    "workbox-build": {
+      "glob": "^14.0.7"
     }
   },
   "babel": {
