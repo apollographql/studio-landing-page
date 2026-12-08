@@ -94,6 +94,12 @@
     },
     "workbox-build": {
       "glob": "^14.0.7"
+    },
+    "react-dev-utils": {
+      "fork-ts-checker-webpack-plugin": "~9.1.0"
+    },
+    "flat-cache": {
+      "rimraf": "^6.1.4"
     }
   },
   "babel": {
