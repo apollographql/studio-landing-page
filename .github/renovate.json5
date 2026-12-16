@@ -59,5 +59,14 @@
       automerge: false,
       labels: ["needs-review"],
     },
+
+    // The `~9.1.0` override in package.json is deliberate: 9.2.x depends on a
+    // vulnerable minimatch 9.  Lift this once a 9.2+ release depends on a
+    // patched minimatch.
+    {
+      matchDepTypes: ["overrides"],
+      matchPackageNames: ["fork-ts-checker-webpack-plugin"],
+      allowedVersions: "<9.2.0",
+    },
   ],
 }
