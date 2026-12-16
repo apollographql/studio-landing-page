@@ -100,6 +100,12 @@
     },
     "flat-cache": {
       "rimraf": "^6.1.4"
+    },
+    "css-select": {
+      "css-what": "^8.1.0"
+    },
+    "svgo": {
+      "css-what": "^8.1.0"
     }
   },
   "babel": {
